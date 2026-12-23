@@ -59,21 +59,21 @@ main{position:relative;z-index:1}
 
 /* celular */
 .stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;perspective:1400px}
-.phone{position:relative;width:340px;height:700px;border-radius:52px;background:#0a0a0a;padding:13px;
+.phone{position:relative;width:300px;height:620px;border-radius:46px;background:#0a0a0a;padding:11px;
   box-shadow:0 0 0 2px #2a2a2a,0 0 0 9px #111,0 50px 100px rgba(0,0,0,.6),0 0 120px rgba(34,197,94,.25);
   transform:rotateY(var(--ry,-18deg)) rotateX(var(--rx,6deg)) rotateZ(var(--rz,0deg)) scale(var(--sc,1));transform-style:preserve-3d;transition:transform .25s ease-out}
-.phone .scr{position:absolute;inset:13px;border-radius:40px;overflow:hidden;background:#000}
+.phone .scr{position:absolute;inset:11px;border-radius:36px;overflow:hidden;background:#000}
 .phone .scr img,.phone .scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .phone .scr img{transition:opacity .6s,transform .6s}
 .phone .scr img.off{opacity:0;transform:scale(1.06)}
-.phone .notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#000;z-index:5}
+.phone .notch{position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:20px;background:#000;z-index:5}
 .phone iframe{opacity:0;pointer-events:none;transition:opacity .5s}
 .phone.live iframe{opacity:1;pointer-events:auto}
 .phone.live img{opacity:0!important}
 .tap{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);white-space:nowrap;color:var(--g2);font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center}
 .tap i{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pulse 1.6s infinite}
 @keyframes pulse{to{box-shadow:0 0 0 14px rgba(34,197,94,0)}}
-.playov{position:absolute;inset:13px;border-radius:40px;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:40px;
+.playov{position:absolute;inset:11px;border-radius:36px;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:40px;
   background:linear-gradient(transparent 50%,rgba(0,0,0,.75));cursor:pointer;transition:opacity .4s}
 .phone.live .playov{opacity:0;pointer-events:none}
 .playov span{background:var(--g);color:#03140a;font-weight:900;padding:14px 22px;border-radius:99px;font-size:16px;box-shadow:0 10px 30px rgba(34,197,94,.5)}
@@ -112,8 +112,8 @@ footer a{color:var(--m)}
 /* ===== TABLET ===== */
 @media (max-width:1024px){
  .wrap{grid-template-columns:minmax(0,1fr) 300px;gap:4vw}
- .phone{width:280px;height:580px;border-radius:44px;padding:11px}
- .phone .scr,.playov{inset:11px;border-radius:34px}
+ .phone{width:250px;height:520px;border-radius:40px;padding:9px}
+ .phone .scr,.playov{inset:9px;border-radius:31px}
  .f1,.f2,.f3{display:none}
  .feat{grid-template-columns:1fr}
 }
@@ -122,8 +122,8 @@ footer a{color:var(--m)}
  .wrap{display:block;padding:0 20px}
  .stage{display:none}
  .step{min-height:auto;padding:40px 0}
- .step.first{min-height:100svh;padding-top:90px;justify-content:flex-end;padding-bottom:40px}
- .step h1{font-size:44px}
+ .step.first{min-height:100svh;padding-top:84px;justify-content:center;padding-bottom:30px}
+ .step h1{font-size:40px}
  .step h2{font-size:32px}
  .stats{gap:18px}.stats b{font-size:26px}
  header .cta{display:none}
@@ -133,13 +133,14 @@ footer a{color:var(--m)}
  #sticky{display:flex!important}
  footer{padding-bottom:110px}
 }
-.mshot{display:none;margin-top:26px;position:relative;height:420px}
-.mshot img{position:absolute;width:56%;border-radius:22px;border:6px solid #0a0a0a;box-shadow:0 20px 50px rgba(0,0,0,.6);transition:transform .2s ease-out}
-.mshot img:nth-child(1){left:0;top:30px;transform:rotate(-8deg) translateY(var(--m1,0))}
-.mshot img:nth-child(2){right:0;top:0;transform:rotate(7deg) translateY(var(--m2,0))}
-.mhero{position:fixed;inset:0;z-index:0;display:none}
-.mhero img{position:absolute;right:-12%;top:8%;width:78%;border-radius:30px;border:8px solid #0a0a0a;transform:rotate(10deg) translateY(var(--hy,0));opacity:.55;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.mhero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,12,.1),var(--bg) 75%)}
+.mp{position:relative;aspect-ratio:9/16;border-radius:24px;background:#0a0a0a;padding:5px;box-shadow:0 0 0 1.5px #2a2a2a,0 18px 40px rgba(0,0,0,.55),0 0 40px rgba(34,197,94,.12)}
+.mp img{display:block;width:100%;height:100%;object-fit:cover;border-radius:19px}
+.mp:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:30%;height:9px;border-radius:9px;background:#000;z-index:2}
+.mshot{display:none;margin:30px auto 0;position:relative;height:330px;width:100%;max-width:360px}
+.mshot .mp{position:absolute;width:44%;transition:transform .2s ease-out}
+.mshot .mp:nth-child(1){left:4%;top:24px;transform:rotate(-6deg) translateY(var(--m1,0))}
+.mshot .mp:nth-child(2){right:4%;top:0;transform:rotate(5deg) translateY(var(--m2,0))}
+.mhero{display:none;width:46%;max-width:210px;margin:0 auto 26px;transform:rotate(4deg) translateY(var(--hy,0));transition:transform .2s ease-out}
 @media (max-width:720px){.mhero{display:block}}
 #sticky{display:none;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:45;gap:8px;transform:translateY(140%);transition:transform .35s}
 #sticky.on{transform:none}
@@ -150,7 +151,7 @@ footer a{color:var(--m)}
 <body>
 <div id="bar"></div>
 <div id="field"><div class="lines"></div><div class="glow"></div></div>
-<div class="mhero"><img id="mh" src="../img/1-inicio.jpg" alt=""></div>
+
 
 <header id="hd">
   <img src="../icon.png" alt="">
@@ -163,6 +164,7 @@ footer a{color:var(--m)}
  <div class="story">
 
   <section class="step first" data-shot="0" data-glow="70,30">
+    <div class="mhero" id="mh"><div class="mp"><img src="s/inicio.webp" alt=""></div></div>
     <div class="k rv">Jogo de carreira de futebol</div>
     <h1 class="rv">Do <span class="hl">terrão</span><br>à Seleção.</h1>
     <p class="rv">Crie seu craque, assine com clubes, decida nos pênaltis e escreva a sua história no futebol. Teste agora, aqui mesmo.</p>
@@ -173,29 +175,29 @@ footer a{color:var(--m)}
     <div class="chips rv"><span class="chip">Grátis</span><span class="chip">Android</span><span class="chip">PT · EN · ES</span><span class="chip">Salvo na nuvem</span></div>
   </section>
 
-  <section class="step" data-shot="6" data-glow="30,40">
+  <section class="step" data-shot="1" data-glow="30,40">
     <div class="k rv">01 · Monte seu jogador</div>
     <h2 class="rv">Nome, posição, camisa.<br><span class="hl">O resto é com você.</span></h2>
     <p class="rv">Comece aos 16 anos num clube pequeno. Treine, evolua seus atributos a cada temporada e chame atenção dos gigantes.</p>
-    <div class="mshot"><img src="../img/7-jogador.jpg" alt=""><img src="../img/1-inicio.jpg" alt=""></div>
+    <div class="mshot"><div class="mp"><img src="s/camisa.webp" alt="" loading="lazy"></div><div class="mp"><img src="s/inicio.webp" alt="" loading="lazy"></div></div>
   </section>
 
-  <section class="step" data-shot="1" data-glow="65,60">
+  <section class="step" data-shot="2" data-glow="65,60">
     <div class="k rv">02 · Partidas</div>
     <h2 class="rv">Cada jogo é uma <span class="hl">decisão</span>.</h2>
     <p class="rv">Lance a lance, você escolhe: chutar, driblar ou tocar. Uma boa atuação vira manchete. Uma ruim, polêmica.</p>
     <div class="stats rv"><div><b data-n="294">0</b><span>clubes</span></div><div><b data-n="14">0</b><span>ligas</span></div><div><b data-n="11">0</b><span>países</span></div></div>
-    <div class="mshot"><img src="../img/2-partida.jpg" alt=""><img src="../img/5-tabela.jpg" alt=""></div>
+    <div class="mshot"><div class="mp"><img src="s/gol.webp" alt="" loading="lazy"></div><div class="mp"><img src="s/premios.webp" alt="" loading="lazy"></div></div>
   </section>
 
-  <section class="step" data-shot="2" data-glow="40,70">
+  <section class="step" data-shot="3" data-glow="40,70">
     <div class="k rv">03 · Pênaltis</div>
     <h2 class="rv">Final. Pênalti.<br><span class="hl">É você na bola.</span></h2>
     <p class="rv">Escolha o canto, segure o nervo e bata. Converter vale título. Errar vale meme.</p>
-    <div class="mshot"><img src="../img/3-penalti.jpg" alt=""><img src="../img/6-carreira.jpg" alt=""></div>
+    <div class="mshot"><div class="mp"><img src="s/penalti.webp" alt="" loading="lazy"></div><div class="mp"><img src="s/mundial.webp" alt="" loading="lazy"></div></div>
   </section>
 
-  <section class="step" data-shot="3" data-glow="70,40">
+  <section class="step" data-shot="4" data-glow="70,40">
     <div class="k rv">04 · Vida fora de campo</div>
     <h2 class="rv">Fama, dinheiro<br>e <span class="hl">polêmica</span>.</h2>
     <p class="rv">Contratos, empresário, propostas, investimentos, família. Tudo pesa na sua carreira.</p>
@@ -205,7 +207,7 @@ footer a{color:var(--m)}
       <div class="fc rv"><b>🇧🇷 Seleção</b><span>Convocação e Copa do Mundo.</span></div>
       <div class="fc rv"><b>📅 Trilha do mês</b><span>Recompensas novas todo mês.</span></div>
     </div>
-    <div class="mshot"><img src="../img/4-vida.jpg" alt=""><img src="../img/6-carreira.jpg" alt=""></div>
+    <div class="mshot"><div class="mp"><img src="s/polemica.webp" alt="" loading="lazy"></div><div class="mp"><img src="s/proposta.webp" alt="" loading="lazy"></div></div>
   </section>
 
   <section class="step end" data-shot="live" data-glow="55,50">
@@ -224,13 +226,12 @@ footer a{color:var(--m)}
   <div class="phone" id="ph">
     <div class="notch"></div>
     <div class="scr" id="scr">
-      <img src="../img/1-inicio.jpg" alt="">
-      <img class="off" src="../img/2-partida.jpg" alt="">
-      <img class="off" src="../img/3-penalti.jpg" alt="">
-      <img class="off" src="../img/4-vida.jpg" alt="">
-      <img class="off" src="../img/5-tabela.jpg" alt="">
-      <img class="off" src="../img/6-carreira.jpg" alt="">
-      <img class="off" src="../img/7-jogador.jpg" alt="">
+      <img src="s/inicio.webp" alt="">
+      <img class="off" src="s/camisa.webp" alt="">
+      <img class="off" src="s/gol.webp" alt="">
+      <img class="off" src="s/penalti.webp" alt="">
+      <img class="off" src="s/polemica.webp" alt="">
+      <img class="off" src="s/proposta.webp" alt="">
       <iframe id="gf" title="Teste do Carreira FC" loading="lazy"></iframe>
       <div class="gate" id="gate1"><h3>Curtiu? ⚽</h3><p>No app sua carreira fica salva e continua de onde parou.</p><a class="btn" href="../baixar.html">Baixar grátis</a><button class="btn ghost" data-more>Jogar mais um pouco</button></div>
     </div>
@@ -297,7 +298,7 @@ function onScroll(){
   bar.style.width=(p*100)+'%';hd.classList.toggle('s',y>20);
   field.style.setProperty('--fy',(-y*.35)+'px');
   if(mob()){
-    $('#mh').style.setProperty('--hy',(y*.25)+'px');
+    $('#mh').style.setProperty('--hy',(-y*.15)+'px');
     $('#sticky').classList.toggle('on',y>innerHeight*.6);
     $$('.mshot').forEach(m=>{const r=m.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight;m.style.setProperty('--m1',(c*60)+'px');m.style.setProperty('--m2',(-c*60)+'px')});
     return;
