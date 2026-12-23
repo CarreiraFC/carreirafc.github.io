@@ -69,30 +69,18 @@ main{position:relative;z-index:1}
 .phone .scr>img.off{opacity:0;transform:scale(1.06)}
 .phone .notch{position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:20px;background:#000;z-index:5}
 .phone iframe{opacity:0;pointer-events:none;transition:opacity .5s}
-.endc{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(var(--h) * .014);padding:0 14px calc(var(--h) * .08);
-  background:radial-gradient(circle at 50% 30%,#14532d,#06120c 70%);opacity:0;pointer-events:none;transition:opacity .6s;overflow:hidden}
+.endc{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(var(--h) * .018);padding:0 22px;
+  background:#0b1a12;opacity:0;pointer-events:none;transition:opacity .6s}
 .phone.fin .endc{opacity:1;pointer-events:auto}
-.endc .ic{width:calc(var(--h) * .14);border-radius:22%;box-shadow:0 0 0 6px rgba(34,197,94,.15),0 0 60px rgba(34,197,94,.55);animation:bob 2.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
-.endc .nm{font-weight:900;font-size:calc(var(--h) * .052);letter-spacing:.5px;line-height:1;margin-top:8px}
+.endc .ic{width:calc(var(--h) * .15);border-radius:22%;box-shadow:0 0 50px rgba(34,197,94,.35)}
+.endc .nm{font-weight:900;font-size:calc(var(--h) * .07);line-height:.95;letter-spacing:.5px;margin-top:calc(var(--h) * .01)}
 .endc .nm span{color:var(--g)}
-.endc .sl{color:var(--m);font-size:calc(var(--h) * .024);max-width:85%}
-.endc .gp{display:flex;align-items:center;gap:10px;background:#000;border:1.5px solid #3a3a3a;border-radius:14px;padding:calc(var(--h) * .013) 14px;color:#fff;text-decoration:none;margin-top:calc(var(--h) * .012);white-space:nowrap;transition:transform .15s,border-color .2s}
-.endc .gp:hover{transform:scale(1.05);border-color:var(--g)}
-.endc .gp svg{width:24px;height:24px}
-.endc .gp small{display:block;font-size:9px;letter-spacing:.5px;color:#cfcfcf;text-align:left}
-.endc .gp b{display:block;font-size:calc(var(--h) * .028);line-height:1.1;text-align:left}
-.endc .fr{font-size:calc(var(--h) * .034);font-weight:900;margin-top:6px}
-.endc .fr i{font-style:normal;color:var(--y)}
-.endc .tg{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-.endc .tg span{font-size:calc(var(--h) * .016);font-weight:700;color:var(--g2);border:1px solid rgba(134,239,172,.3);border-radius:99px;padding:4px 8px}
-.endc .ball{position:absolute;font-size:calc(var(--h) * .045);bottom:8%;left:50%;transform:translateX(-50%);cursor:pointer;user-select:none;transition:transform .2s}
-.endc .ball.kick{animation:kick .9s cubic-bezier(.2,.7,.3,1)}
-@keyframes kick{30%{transform:translate(-50%,-260px) rotate(360deg) scale(.7)}60%{transform:translate(-50%,-40px) rotate(600deg)}80%{transform:translate(-50%,-70px) rotate(680deg)}100%{transform:translate(-50%,0) rotate(720deg)}}
-.endc .hint{position:absolute;bottom:3%;font-size:10px;color:var(--m)}
-.endc canvas{position:absolute;inset:0;pointer-events:none}
+.endc .sl{color:var(--m);font-size:calc(var(--h) * .026)}
+.endc .dl{display:block;width:100%;margin-top:calc(var(--h) * .03);background:var(--g);color:#03140a;font-weight:900;text-decoration:none;font-size:calc(var(--h) * .03);padding:calc(var(--h) * .026) 0;border-radius:14px;box-shadow:0 10px 30px rgba(34,197,94,.4);transition:transform .15s}
+.endc .dl:hover{transform:scale(1.03)}
+.endc .gpt{color:var(--m);font-size:calc(var(--h) * .02)}
 .phone.fin .playov{opacity:0;pointer-events:none}
-.tap{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);white-space:nowrap;color:var(--g2);font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.tap{transition:opacity .4s;position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);white-space:nowrap;color:var(--g2);font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center}
 .tap i{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pulse 1.6s infinite}
 @keyframes pulse{to{box-shadow:0 0 0 14px rgba(34,197,94,0)}}
 .playov{position:absolute;inset:11px;border-radius:36px;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:40px;
@@ -246,10 +234,9 @@ footer a{color:var(--m)}
     <div class="k rv">Sua vez</div>
     <h2 class="rv">Chega de ler.<br><span class="hl">Bota a bola no chão.</span></h2>
     <a class="mend" href="../baixar.html"><img src="../icon.png" alt=""><span><b>CARREIRA <i>FC</i></b><small>Baixe grátis no Google Play</small></span></a>
-    <p class="rv" id="endp">Grátis no Google Play. Ou teste agora, sem instalar nada.</p>
+    <p class="rv">Grátis no Google Play. Instale e comece sua carreira hoje.</p>
     <div class="row rv">
-      <a class="btn" href="../baixar.html">⬇ Baixar no Google Play</a>
-      <button class="btn ghost" data-play>▶ Testar aqui</button>
+      <a class="btn" href="../baixar.html">⬇ Baixar grátis no Google Play</a>
     </div>
   </section>
 
@@ -270,22 +257,16 @@ footer a{color:var(--m)}
       <img class="off" src="s/polemica.webp" alt="">
       <img class="off" src="s/proposta.webp" alt="">
       <div class="endc" id="endc">
-        <canvas id="cf"></canvas>
         <img class="ic" src="../icon.png" alt="">
-        <div class="nm">CARREIRA <span>FC</span></div>
-        <div class="fr">Baixe <i>grátis</i> agora</div>
-        <div class="sl">Sua carreira começa aos 16. Onde ela termina é com você.</div>
-        <a class="gp" href="../baixar.html"><svg viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m17 8.4-3.5 3.6L17 15.6l3.9-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.2 0L17 8.4 13.5 12z"/><path fill="#EA4335" d="M13.5 12 17 15.6 4.8 22.2c-.4.2-.9.2-1.2 0z"/></svg><span><small>DISPONÍVEL NO</small><b>Google Play</b></span></a>
-        <div class="tg"><span>Android</span><span>PT · EN · ES</span><span>Salvo na nuvem</span></div>
-        <div class="ball" id="ball">⚽</div>
-        <div class="hint">toque na bola</div>
+        <div class="nm">CARREIRA<br><span>FC</span></div>
+        <div class="sl">Sua carreira começa agora.</div>
+        <a class="dl" href="../baixar.html">Baixar grátis</a>
+        <div class="gpt">no Google Play</div>
       </div>
     </div>
-    <div class="playov" id="pov"><span>▶ Toque para jogar</span></div>
     <div class="fl f1"><small>Transferência</small>💰 Proposta de €12 mi</div>
     <div class="fl f2"><small>Final da Copa</small>⚽ GOL aos 89'</div>
     <div class="fl f3"><small>Convocação</small>🇧🇷 Você foi chamado!</div>
-    <div class="tap" id="tap"><i></i><span>Toque no celular e jogue de verdade</span></div>
   </div>
  </div>
 </div>
@@ -316,11 +297,11 @@ function goLive(){openFull()}
 function openFull(){const f=$('#ff');if(!f.src)f.src=GAME;$('#full').classList.add('on');document.body.style.overflow='hidden';armGate($('#gate2'))}
 $('#fx').onclick=()=>{$('#full').classList.remove('on');document.body.style.overflow=''};
 $$('[data-play]').forEach(b=>b.onclick=goLive);
-$('#pov').onclick=goLive;
-if(mob())$('#endp').textContent='Toque em "Testar aqui" e jogue em tela cheia, sem instalar nada.';
+
+
 
 function show(i){
-  const fin=i==='live';ph.classList.toggle('fin',fin);$('#tap span').textContent=fin?'Passe o mouse e toque na bola':'Toque no celular e jogue de verdade';
+  const fin=i==='live';ph.classList.toggle('fin',fin);
   if(fin){cur=-1;return}
   i=+i;if(i===cur)return;cur=i;imgs.forEach((im,k)=>im.classList.toggle('off',k!==i));
 }
@@ -356,18 +337,7 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{ti
 addEventListener('resize',onScroll);
 addEventListener('mousemove',e=>{if(live||mob())return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;onScroll()},{passive:true});
 // quando o celular entra no último bloco, já fica jogável
-// bola + confete na tela final
-const cv=$('#cf'),cx=cv.getContext('2d');let parts=[],raf=0;
-function burst(){const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=r.height;
-  const cols=['#22c55e','#facc15','#86efac','#ffffff','#16a34a'];
-  for(let k=0;k<90;k++)parts.push({x:r.width/2,y:r.height*.85,vx:(Math.random()-.5)*9,vy:-Math.random()*11-4,s:Math.random()*5+3,c:cols[k%5],r:Math.random()*6,vr:(Math.random()-.5)*.3,l:90});
-  if(!raf)raf=requestAnimationFrame(step)}
-function step(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l-->0);
-  parts.forEach(p=>{p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
-  raf=parts.length?requestAnimationFrame(step):0}
-const ball=$('#ball');
-ball.onclick=e=>{e.stopPropagation();ball.classList.remove('kick');void ball.offsetWidth;ball.classList.add('kick');setTimeout(burst,280)};
-ball.addEventListener('animationend',()=>ball.classList.remove('kick'));
+
 onScroll();
 })();
 </script>
