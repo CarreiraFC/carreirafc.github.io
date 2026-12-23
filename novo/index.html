@@ -59,18 +59,39 @@ main{position:relative;z-index:1}
 .in .rv:nth-child(2){transition-delay:.08s}.in .rv:nth-child(3){transition-delay:.16s}.in .rv:nth-child(4){transition-delay:.24s}.in .rv:nth-child(5){transition-delay:.32s}
 
 /* celular */
-.stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;perspective:1400px}
-.phone{position:relative;width:300px;height:620px;border-radius:46px;background:#0a0a0a;padding:11px;
+.stage{position:sticky;top:0;height:100vh;padding-top:56px;display:flex;align-items:center;justify-content:center;perspective:1400px}
+.phone{position:relative;--h:min(620px,calc(100vh - 140px));height:var(--h);width:calc(var(--h) * .484);border-radius:46px;background:#0a0a0a;padding:11px;
   box-shadow:0 0 0 2px #2a2a2a,0 0 0 9px #111,0 50px 100px rgba(0,0,0,.6),0 0 120px rgba(34,197,94,.25);
   transform:rotateY(var(--ry,-18deg)) rotateX(var(--rx,6deg)) rotateZ(var(--rz,0deg)) scale(var(--sc,1));transform-style:preserve-3d;transition:transform .25s ease-out}
 .phone .scr{position:absolute;inset:11px;border-radius:36px;overflow:hidden;background:#000}
-.phone .scr img,.phone .scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.phone .scr img{transition:opacity .6s,transform .6s}
-.phone .scr img.off{opacity:0;transform:scale(1.06)}
+.phone .scr>img,.phone .scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.phone .scr>img{transition:opacity .6s,transform .6s}
+.phone .scr>img.off{opacity:0;transform:scale(1.06)}
 .phone .notch{position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:20px;background:#000;z-index:5}
 .phone iframe{opacity:0;pointer-events:none;transition:opacity .5s}
-.phone.live iframe{opacity:1;pointer-events:auto}
-.phone.live img{opacity:0!important}
+.endc{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(var(--h) * .014);padding:0 14px calc(var(--h) * .08);
+  background:radial-gradient(circle at 50% 30%,#14532d,#06120c 70%);opacity:0;pointer-events:none;transition:opacity .6s;overflow:hidden}
+.phone.fin .endc{opacity:1;pointer-events:auto}
+.endc .ic{width:calc(var(--h) * .14);border-radius:22%;box-shadow:0 0 0 6px rgba(34,197,94,.15),0 0 60px rgba(34,197,94,.55);animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+.endc .nm{font-weight:900;font-size:calc(var(--h) * .052);letter-spacing:.5px;line-height:1;margin-top:8px}
+.endc .nm span{color:var(--g)}
+.endc .sl{color:var(--m);font-size:calc(var(--h) * .024);max-width:85%}
+.endc .gp{display:flex;align-items:center;gap:10px;background:#000;border:1.5px solid #3a3a3a;border-radius:14px;padding:calc(var(--h) * .013) 14px;color:#fff;text-decoration:none;margin-top:calc(var(--h) * .012);white-space:nowrap;transition:transform .15s,border-color .2s}
+.endc .gp:hover{transform:scale(1.05);border-color:var(--g)}
+.endc .gp svg{width:24px;height:24px}
+.endc .gp small{display:block;font-size:9px;letter-spacing:.5px;color:#cfcfcf;text-align:left}
+.endc .gp b{display:block;font-size:calc(var(--h) * .028);line-height:1.1;text-align:left}
+.endc .fr{font-size:calc(var(--h) * .034);font-weight:900;margin-top:6px}
+.endc .fr i{font-style:normal;color:var(--y)}
+.endc .tg{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.endc .tg span{font-size:calc(var(--h) * .016);font-weight:700;color:var(--g2);border:1px solid rgba(134,239,172,.3);border-radius:99px;padding:4px 8px}
+.endc .ball{position:absolute;font-size:calc(var(--h) * .045);bottom:8%;left:50%;transform:translateX(-50%);cursor:pointer;user-select:none;transition:transform .2s}
+.endc .ball.kick{animation:kick .9s cubic-bezier(.2,.7,.3,1)}
+@keyframes kick{30%{transform:translate(-50%,-260px) rotate(360deg) scale(.7)}60%{transform:translate(-50%,-40px) rotate(600deg)}80%{transform:translate(-50%,-70px) rotate(680deg)}100%{transform:translate(-50%,0) rotate(720deg)}}
+.endc .hint{position:absolute;bottom:3%;font-size:10px;color:var(--m)}
+.endc canvas{position:absolute;inset:0;pointer-events:none}
+.phone.fin .playov{opacity:0;pointer-events:none}
 .tap{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);white-space:nowrap;color:var(--g2);font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center}
 .tap i{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pulse 1.6s infinite}
 @keyframes pulse{to{box-shadow:0 0 0 14px rgba(34,197,94,0)}}
@@ -93,7 +114,7 @@ main{position:relative;z-index:1}
 /* final */
 .end{text-align:left}
 .qr{display:flex;align-items:center;gap:16px;margin-top:26px;color:var(--m);font-size:14px}
-footer{position:relative;z-index:1;border-top:1px solid var(--line);color:var(--m);font-size:13px;padding:26px clamp(16px,4vw,48px) 40px;max-width:1200px;margin:auto}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);color:var(--m);font-size:13px;padding:22px 0 30px}
 footer a{color:var(--m)}
 
 /* modal tela cheia (celular) */
@@ -103,6 +124,7 @@ footer a{color:var(--m)}
 #full .top b{color:var(--t)}
 #full .top .x{margin-left:auto;background:#1b2f23;border:0;color:var(--t);border-radius:10px;padding:8px 12px;font-weight:700}
 #full iframe{flex:1;width:100%;border:0}
+@media (min-width:721px){#full{background:rgba(3,10,6,.94)}#full>div:last-child{justify-content:center;padding:14px}#full iframe{flex:none;width:min(430px,100%);height:100%;border-radius:22px;box-shadow:0 0 0 8px #0a0a0a,0 30px 80px rgba(0,0,0,.6)}}
 /* aviso do fim do teste */
 .gate{position:absolute;inset:0;z-index:6;background:rgba(6,18,12,.92);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;gap:12px;border-radius:inherit}
 .gate.on{display:flex}
@@ -113,7 +135,7 @@ footer a{color:var(--m)}
 /* ===== TABLET ===== */
 @media (max-width:1024px){
  .wrap{grid-template-columns:minmax(0,1fr) 300px;gap:4vw}
- .phone{width:250px;height:520px;border-radius:40px;padding:9px}
+ .phone{--h:min(520px,calc(100vh - 140px));height:var(--h);width:calc(var(--h) * .484);border-radius:40px;padding:9px}
  .phone .scr,.playov{inset:9px;border-radius:31px}
  .f1,.f2,.f3{display:none}
  .feat{grid-template-columns:1fr}
@@ -147,6 +169,11 @@ footer a{color:var(--m)}
 .mshot .mp:nth-child(2){right:4%;top:0;transform:rotate(5deg) translateY(var(--m2,0))}
 .mhero{display:none;width:46%;max-width:210px;margin:0 auto 26px;transform:rotate(4deg)}
 @media (max-width:720px){.mhero{display:block}}
+.mend{display:none;align-items:center;gap:14px;margin-top:22px;padding:14px;border-radius:20px;text-decoration:none;background:radial-gradient(circle at 20% 30%,#14532d,#0b1f15 70%);border:1px solid rgba(134,239,172,.25);box-shadow:0 0 40px rgba(34,197,94,.18)}
+.mend img{width:64px;height:64px;border-radius:16px;box-shadow:0 0 30px rgba(34,197,94,.5);animation:bob 2.6s ease-in-out infinite}
+.mend b{display:block;font-size:20px;font-weight:900}.mend i{font-style:normal;color:var(--g)}
+.mend small{color:var(--g2);font-size:14px;font-weight:700}
+@media (max-width:720px){.mend{display:flex}}
 #sticky{display:none;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:45;gap:8px;transform:translateY(140%);transition:transform .35s}
 #sticky.on{transform:none}
 #sticky .btn{flex:1;justify-content:center}
@@ -218,13 +245,18 @@ footer a{color:var(--m)}
   <section class="step end" data-shot="live" data-glow="55,50">
     <div class="k rv">Sua vez</div>
     <h2 class="rv">Chega de ler.<br><span class="hl">Bota a bola no chão.</span></h2>
-    <p class="rv" id="endp">O celular aqui do lado já está rodando o jogo. Toque nele e jogue.</p>
+    <a class="mend" href="../baixar.html"><img src="../icon.png" alt=""><span><b>CARREIRA <i>FC</i></b><small>Baixe grátis no Google Play</small></span></a>
+    <p class="rv" id="endp">Grátis no Google Play. Ou teste agora, sem instalar nada.</p>
     <div class="row rv">
       <a class="btn" href="../baixar.html">⬇ Baixar no Google Play</a>
       <button class="btn ghost" data-play>▶ Testar aqui</button>
     </div>
   </section>
 
+  <footer class="ft">
+  © 2026 Carreira FC Studio · <a href="../privacidade.html">Política de Privacidade</a> · <a href="mailto:caetano.bmm@gmail.com">Contato</a><br>
+  Os nomes de clubes, ligas e competições do jogo são fictícios ou adaptados.
+</footer>
  </div>
 
  <div class="stage">
@@ -237,23 +269,29 @@ footer a{color:var(--m)}
       <img class="off" src="s/penalti.webp" alt="">
       <img class="off" src="s/polemica.webp" alt="">
       <img class="off" src="s/proposta.webp" alt="">
-      <iframe id="gf" title="Teste do Carreira FC" loading="lazy"></iframe>
-      <div class="gate" id="gate1"><h3>Curtiu? ⚽</h3><p>No app sua carreira fica salva e continua de onde parou.</p><a class="btn" href="../baixar.html">Baixar grátis</a><button class="btn ghost" data-more>Jogar mais um pouco</button></div>
+      <div class="endc" id="endc">
+        <canvas id="cf"></canvas>
+        <img class="ic" src="../icon.png" alt="">
+        <div class="nm">CARREIRA <span>FC</span></div>
+        <div class="fr">Baixe <i>grátis</i> agora</div>
+        <div class="sl">Sua carreira começa aos 16. Onde ela termina é com você.</div>
+        <a class="gp" href="../baixar.html"><svg viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m17 8.4-3.5 3.6L17 15.6l3.9-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.2 0L17 8.4 13.5 12z"/><path fill="#EA4335" d="M13.5 12 17 15.6 4.8 22.2c-.4.2-.9.2-1.2 0z"/></svg><span><small>DISPONÍVEL NO</small><b>Google Play</b></span></a>
+        <div class="tg"><span>Android</span><span>PT · EN · ES</span><span>Salvo na nuvem</span></div>
+        <div class="ball" id="ball">⚽</div>
+        <div class="hint">toque na bola</div>
+      </div>
     </div>
     <div class="playov" id="pov"><span>▶ Toque para jogar</span></div>
     <div class="fl f1"><small>Transferência</small>💰 Proposta de €12 mi</div>
     <div class="fl f2"><small>Final da Copa</small>⚽ GOL aos 89'</div>
     <div class="fl f3"><small>Convocação</small>🇧🇷 Você foi chamado!</div>
-    <div class="tap"><i></i>Esse celular é de verdade: dá pra jogar</div>
+    <div class="tap" id="tap"><i></i><span>Toque no celular e jogue de verdade</span></div>
   </div>
  </div>
 </div>
 </main>
 
-<footer>
-  © 2026 Carreira FC Studio · <a href="../privacidade.html">Política de Privacidade</a> · <a href="mailto:caetano.bmm@gmail.com">Contato</a><br>
-  Os nomes de clubes, ligas e competições do jogo são fictícios ou adaptados.
-</footer>
+
 
 <div id="sticky"><button class="btn" data-play>▶ Testar</button><a class="btn ghost" style="background:#0b1f15" href="../baixar.html">Baixar</a></div>
 
@@ -267,18 +305,14 @@ footer a{color:var(--m)}
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const mob=()=>matchMedia('(max-width:720px)').matches;
-const ph=$('#ph'),gf=$('#gf'),imgs=$$('#scr img'),steps=$$('.step'),bar=$('#bar'),hd=$('#hd'),field=$('#field');
+const ph=$('#ph'),gf=$('#gf'),imgs=$$('#scr>img'),steps=$$('.step'),bar=$('#bar'),hd=$('#hd'),field=$('#field');
 const GAME='jogo.html',LIMIT=4*60*1000;
 let live=false,cur=-1,timer=0,hdS=false;
 
 function armGate(g){clearTimeout(timer);timer=setTimeout(()=>g.classList.add('on'),LIMIT)}
 $$('[data-more]').forEach(b=>b.onclick=()=>{const g=b.closest('.gate');g.classList.remove('on');armGate(g)});
 
-function goLive(){
-  if(mob()){openFull();return}
-  if(!live){live=true;if(!gf.src)gf.src=GAME;ph.classList.add('live');armGate($('#gate1'))}
-  ph.scrollIntoView({behavior:'smooth',block:'center'});
-}
+function goLive(){openFull()}
 function openFull(){const f=$('#ff');if(!f.src)f.src=GAME;$('#full').classList.add('on');document.body.style.overflow='hidden';armGate($('#gate2'))}
 $('#fx').onclick=()=>{$('#full').classList.remove('on');document.body.style.overflow=''};
 $$('[data-play]').forEach(b=>b.onclick=goLive);
@@ -286,7 +320,8 @@ $('#pov').onclick=goLive;
 if(mob())$('#endp').textContent='Toque em "Testar aqui" e jogue em tela cheia, sem instalar nada.';
 
 function show(i){
-  if(i==='live'){if(!live){if(!gf.src)gf.src=GAME}return}
+  const fin=i==='live';ph.classList.toggle('fin',fin);$('#tap span').textContent=fin?'Passe o mouse e toque na bola':'Toque no celular e jogue de verdade';
+  if(fin){cur=-1;return}
   i=+i;if(i===cur)return;cur=i;imgs.forEach((im,k)=>im.classList.toggle('off',k!==i));
 }
 
@@ -314,15 +349,25 @@ function onScroll(){
   const idx=steps.indexOf(best);
   fls.forEach((f,k)=>f.classList.toggle('on',idx===k+1||idx===k+2&&k===2));
   const ang=Math.sin(p*Math.PI*3)*18;
-  if(!live){ph.style.setProperty('--ry',(ang-6+mx*8)+'deg');ph.style.setProperty('--rx',(6-my*6)+'deg');ph.style.setProperty('--rz',(Math.sin(p*Math.PI*2)*3)+'deg')}
+  if(true){ph.style.setProperty('--ry',(ang-6+mx*8)+'deg');ph.style.setProperty('--rx',(6-my*6)+'deg');ph.style.setProperty('--rz',(Math.sin(p*Math.PI*2)*3)+'deg')}
   else{ph.style.setProperty('--ry','0deg');ph.style.setProperty('--rx','0deg');ph.style.setProperty('--rz','0deg');ph.style.setProperty('--sc','1.04')}
 }
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;onScroll()})}},{passive:true});
 addEventListener('resize',onScroll);
 addEventListener('mousemove',e=>{if(live||mob())return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;onScroll()},{passive:true});
 // quando o celular entra no último bloco, já fica jogável
-const last=steps[steps.length-1];
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!mob()&&!live){live=true;if(!gf.src)gf.src=GAME;ph.classList.add('live');armGate($('#gate1'));onScroll()}}),{threshold:.5}).observe(last);
+// bola + confete na tela final
+const cv=$('#cf'),cx=cv.getContext('2d');let parts=[],raf=0;
+function burst(){const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=r.height;
+  const cols=['#22c55e','#facc15','#86efac','#ffffff','#16a34a'];
+  for(let k=0;k<90;k++)parts.push({x:r.width/2,y:r.height*.85,vx:(Math.random()-.5)*9,vy:-Math.random()*11-4,s:Math.random()*5+3,c:cols[k%5],r:Math.random()*6,vr:(Math.random()-.5)*.3,l:90});
+  if(!raf)raf=requestAnimationFrame(step)}
+function step(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l-->0);
+  parts.forEach(p=>{p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+  raf=parts.length?requestAnimationFrame(step):0}
+const ball=$('#ball');
+ball.onclick=e=>{e.stopPropagation();ball.classList.remove('kick');void ball.offsetWidth;ball.classList.add('kick');setTimeout(burst,280)};
+ball.addEventListener('animationend',()=>ball.classList.remove('kick'));
 onScroll();
 })();
 </script>
