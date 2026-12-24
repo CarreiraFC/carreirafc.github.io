@@ -17,9 +17,10 @@ p{color:#b9cdbf;font-size:17px;line-height:1.4;max-width:340px}
 </style></head><body>
 <img src="icon.png" alt="Carreira FC">
 <h1>Carreira <span>FC</span></h1>
-<p>Crie seu craque e chegue na Seleção. Grátis na Google Play · só pra Android.</p>
+<p>Crie seu craque e chegue na Seleção. Grátis para Android e iPhone.</p>
 <a class="btn" id="go" href="https://play.google.com/store/apps/details?id=com.carreirafc.jogo">⬇️ Baixar grátis</a>
-<a class="alt" href="https://play.google.com/store/apps/details?id=com.carreirafc.jogo" target="_blank" rel="noopener">Não abriu? Toque aqui</a>
+<a class="alt" id="gp" href="https://play.google.com/store/apps/details?id=com.carreirafc.jogo" target="_blank" rel="noopener">Google Play (Android)</a>
+<a class="alt" id="as" href="https://apps.apple.com/app/id6851370094" target="_blank" rel="noopener">App Store (iPhone)</a>
 <div class="tip" id="tip">Se a loja não abrir: toque nos <b>3 pontinhos ⋮</b> no canto de cima e escolha <b>“Abrir no navegador”</b> (ou “Abrir no Chrome”).</div>
 <script>
 var ua=navigator.userAgent||'';
@@ -28,6 +29,9 @@ if(/Android/i.test(ua)){
   // abre direto o app da Play Store (funciona dentro do navegador do Instagram)
   document.getElementById('go').href='intent://details?id=com.carreirafc.jogo#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.carreirafc.jogo;end';
 }
-if(inApp)document.getElementById('tip').style.display='block';
+if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document)){
+  document.getElementById('go').href='https://apps.apple.com/app/id6851370094';
+}
+if(inApp&&/Android/i.test(ua))document.getElementById('tip').style.display='block';
 </script>
 </body></html>
